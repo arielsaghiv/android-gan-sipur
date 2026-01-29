@@ -1,0 +1,61 @@
+# Release Signing Configuration Template
+# 
+# IMPORTANT: This is a template file. Copy it to key.properties and fill in your actual values.
+# 
+# Instructions:
+# 1. Copy this file: cp key.properties.example key.properties
+# 2. Generate your keystore (if you haven't already):
+#    keytool -genkey -v -keystore release-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias gansipur-release
+# 3. Fill in the values below with your actual keystore information
+# 4. NEVER commit key.properties or your keystore to version control!
+#
+# Security Note: key.properties is already in .gitignore
+
+# Password for the keystore file
+storePassword=YOUR_KEYSTORE_PASSWORD_HERE
+
+# Password for the key (can be same as storePassword)
+keyPassword=YOUR_KEY_PASSWORD_HERE
+
+# Alias of the key in the keystore
+keyAlias=gansipur-release
+
+# Path to the keystore file (relative to android/ directory)
+# Place your keystore file in android/ directory (it's gitignored)
+storeFile=release-keystore.jks
+
+# Alternative: Absolute path (if you store keystore elsewhere)
+# storeFile=/secure/location/release-keystore.jks
+
+# ===================================================================
+# IMPORTANT REMINDERS:
+# ===================================================================
+# 
+# 1. BACKUP YOUR KEYSTORE: Store a copy in a secure location
+#    - Cloud storage (encrypted)
+#    - Password manager
+#    - Team secure vault
+#
+# 2. BACKUP YOUR PASSWORDS: Store securely
+#    - Password manager
+#    - Encrypted document
+#    - Team vault
+#
+# 3. LOSING THE KEYSTORE MEANS:
+#    - You CANNOT update your app on Play Store
+#    - You must publish a new app with a different package name
+#    - You lose all existing users and reviews
+#
+# 4. KEEP THESE SECURE:
+#    - Never commit to git
+#    - Never share in email/chat
+#    - Never store in plain text
+#    - Never use weak passwords
+#
+# ===================================================================
+
+# Example values (DO NOT USE THESE):
+# storePassword=SuperSecure!Password123
+# keyPassword=SuperSecure!Password123
+# keyAlias=gansipur-release
+# storeFile=release-keystore.jks
