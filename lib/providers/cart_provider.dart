@@ -46,6 +46,13 @@ class CartProvider with ChangeNotifier {
 
   double get totalPrice => _items.fold(0.0, (sum, item) => sum + item.totalPrice);
 
+  // Checkout-specific getters
+  double get subtotal => totalPrice;
+  
+  double get deliveryFee => isEmpty ? 0.0 : 10.0;
+  
+  double get total => subtotal + deliveryFee;
+
   bool get isEmpty => _items.isEmpty;
 
   void addItem(MenuItem menuItem, {int quantity = 1, String? specialInstructions}) {

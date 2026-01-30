@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
+  // App branding
+  static const String appName = 'גן סיפור';
+  
   // Gan Sipur brand colors
+  static const Color primaryColor = primaryGreen;
   static const Color primaryGreen = Color(0xFF4CAF50);
   static const Color primaryDark = Color(0xFF388E3C);
   static const Color primaryLight = Color(0xFF81C784);
