@@ -1,0 +1,689 @@
+{
+  "repository": "arielsaghiv/android-gan-sipur",
+  "issues": [
+    {
+      "title": "Cart Persistence Not Implemented",
+      "body": "## Description\nShopping cart data is lost when app is closed or restarted\n\n## Impact\n- User: Cannot resume shopping, frustration, abandoned orders\n- Business: Lost sales, poor retention\n- Technical: No data persistence layer implemented\n\n## Current Behavior\nCart is empty after app restart\n\n## Expected Behavior\nCart items should persist across app sessions using SharedPreferences\n\n## Acceptance Criteria\n[ ] Implement Cart Persistence\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "feature-request",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "No Quantity Limits on Cart Items",
+      "body": "## Description\nUsers can add unlimited quantities (999+) of items to cart with no validation\n\n## Impact\n- User: UI breakdown with large numbers, confusion\n- Business: Unrealistic orders, backend issues\n- Technical: No bounds checking on increment operations\n\n## Current Behavior\nQuantity can increment to Integer.MAX_VALUE\n\n## Expected Behavior\nMaximum quantity limit (e.g., 99 items) or stock-based validation\n\n## Acceptance Criteria\n[ ] Resolve: No Quantity Limits on Cart Items\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "\"Continue Shopping\" Button Non-Functional",
+      "body": "## Description\nButton in empty cart state does nothing when tapped\n\n## Impact\n- User: Dead-end UX, cannot easily return to menu\n- Business: Navigation confusion\n- Technical: Missing navigation implementation\n\n## Current Behavior\nonPressed: () {} - empty handler\n\n## Expected Behavior\nNavigate to menu screen\n\n## Acceptance Criteria\n[ ] Fix \"Continue Shopping\" Button\n[ ] Add proper event handler implementation\n[ ] Test functionality end-to-end\n[ ] Verify no regressions\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Search and Filter Buttons Non-Functional",
+      "body": "## Description\nSearch and filter buttons in menu AppBar are placeholders with no functionality. Users cannot search for items by name/ingredients or filter by dietary restrictions (vegetarian, gluten-free, allergens)\n\n## Impact\n- User: Must scroll entire menu, cannot find specific items, risk of ordering allergen-containing food\n- Business: Poor UX, safety concerns for users with allergies\n- Technical: No search/filter implementation\n\n## Current Behavior\nTapping search/filter icons does nothing\n\n## Expected Behavior\nSearch bar with real-time results; filter bottom sheet with dietary/allergen options\n\n## Acceptance Criteria\n[ ] Fix Search and Filter Buttons\n[ ] Add proper event handler implementation\n[ ] Test functionality end-to-end\n[ ] Verify no regressions\n\n## Found By\n[x] QA Engineer\n[x] End User Review",
+      "labels": [
+        "P0-Critical",
+        "bug",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "All Home Screen Quick Actions Non-Functional",
+      "body": "## Description\nAll interactive elements on home screen (View Menu, Order History buttons, notifications icon, category cards, popular items) have empty handlers\n\n## Impact\n- User: Poor first impression, app feels incomplete\n- Business: Low engagement\n- Technical: Missing navigation handlers\n\n## Current Behavior\nNothing happens when tapped\n\n## Expected Behavior\nNavigate to relevant screens\n\n## Acceptance Criteria\n[ ] Fix All Home Screen Quick Actions\n[ ] Add proper event handler implementation\n[ ] Test functionality end-to-end\n[ ] Verify no regressions\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Checkout Functionality Not Implemented",
+      "body": "## Description\nCheckout button only shows snackbar \"Checkout functionality coming soon!\" No actual checkout flow exists. Users cannot complete orders - the primary purpose of the app\n\n## Impact\n- User: BLOCKING - Cannot order food at all, wasted time\n- Business: BLOCKING - App cannot fulfill its purpose, zero revenue\n- Technical: No checkout, no order API integration\n\n## Current Behavior\nPlaceholder snackbar message\n\n## Expected Behavior\nComplete checkout flow: address selection, delivery time, payment, confirmation\n\n## Acceptance Criteria\n[ ] Implement Checkout\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer\n[x] End User Review",
+      "labels": [
+        "P0-Critical",
+        "feature-request",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "No Item Detail View",
+      "body": "## Description\nTapping menu item immediately adds to cart with no detail screen. No way to see full description, allergens, larger image, or customization options\n\n## Impact\n- User: Cannot review items, safety issue (allergens), no customization\n- Business: Poor UX, legal liability for allergen information\n- Technical: No detail screen implemented\n\n## Current Behavior\nItem added directly to cart on tap\n\n## Expected Behavior\nDetail screen with full info, allergens, customization options, then add to cart\n\n## Acceptance Criteria\n[ ] Resolve: No Item Detail View\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Dark Mode Toggle Non-Functional",
+      "body": "## Description\nDark mode switch in profile screen does nothing when toggled\n\n## Impact\n- User: Broken feature, poor accessibility for dark mode preference\n- Business: Accessibility complaint\n- Technical: No theme state management\n\n## Current Behavior\nSwitch changes visually but theme remains light\n\n## Expected Behavior\nApp theme switches to dark mode\n\n## Acceptance Criteria\n[ ] Fix Dark Mode Toggle\n[ ] Add proper event handler implementation\n[ ] Test functionality end-to-end\n[ ] Verify no regressions\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Empty State Handling for Menu Items",
+      "body": "## Description\nIf menu API returns empty list, UI shows \"No items\" with no refresh option\n\n## Impact\n- User: Stuck if API fails\n- Business: Poor error recovery\n- Technical: No retry mechanism\n\n## Current Behavior\nDead-end screen with text only\n\n## Expected Behavior\nHelpful message with retry button or support contact\n\n## Acceptance Criteria\n[ ] Resolve: No Empty State Handling for Menu Items\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Maximum Cart Value Validation",
+      "body": "## Description\nNo validation prevents extremely large orders (e.g., ₪1,000,000+)\n\n## Impact\n- User: Can create unrealistic orders\n- Business: Potential fraud, backend issues\n- Technical: No value ceiling validation\n\n## Current Behavior\nNo limit enforced\n\n## Expected Behavior\nMaximum order value limit with warning\n\n## Acceptance Criteria\n[ ] Resolve: No Maximum Cart Value Validation\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "bug",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "Negative Price Not Validated",
+      "body": "## Description\nMenuItem model accepts negative prices without validation or assertion\n\n## Impact\n- User: Can see negative prices\n- Business: Data integrity issues, pricing bugs\n- Technical: No price validation in model\n\n## Current Behavior\nNegative prices accepted\n\n## Expected Behavior\nValidation error or assertion failure\n\n## Acceptance Criteria\n[ ] Resolve: Negative Price Not Validated\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "bug",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "Special Instructions Field Has No UI",
+      "body": "## Description\nCartItem model has specialInstructions field but no UI to set it\n\n## Impact\n- User: Cannot add dietary restrictions or customization notes\n- Business: Cannot accommodate customer preferences\n- Technical: Model exists but no UI\n\n## Current Behavior\nNo text field or notes section\n\n## Expected Behavior\nText field in item detail or cart for special instructions\n\n## Acceptance Criteria\n[ ] Resolve: Special Instructions Field Has No UI\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Network Error Not Specifically Handled",
+      "body": "## Description\nMenuProvider has generic try-catch but no specific network failure handling (timeout, no connection)\n\n## Impact\n- User: Poor UX during network issues\n- Business: Users abandon app when offline\n- Technical: No network-specific error types\n\n## Current Behavior\nGeneric error or infinite loading\n\n## Expected Behavior\nNetwork error message with retry button and connectivity check\n\n## Acceptance Criteria\n[ ] Resolve: Network Error Not Specifically Handled\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Handling for Unavailable Items",
+      "body": "## Description\nMenuItem.isAvailable field exists but not checked in UI. Users can add unavailable items to cart\n\n## Impact\n- User: Orders unavailable items, orders fail\n- Business: Failed orders, manual intervention required\n- Technical: isAvailable field not used\n\n## Current Behavior\nNo visual indication, items fully interactive\n\n## Expected Behavior\nGrayed out with \"Out of Stock\" badge, cannot add to cart\n\n## Acceptance Criteria\n[ ] Resolve: No Handling for Unavailable Items\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Large Text Scaling Breaks Layout",
+      "body": "## Description\nWith device text scaling >150%, menu items and cart have text overflow errors\n\n## Impact\n- User: Accessibility issue for visually impaired\n- Business: ADA compliance concern\n- Technical: No overflow handling\n\n## Current Behavior\nRed overflow indicators appear\n\n## Expected Behavior\nText scales gracefully with ellipsis\n\n## Acceptance Criteria\n[ ] Resolve: Large Text Scaling Breaks Layout\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Hebrew/RTL Text Alignment Issues",
+      "body": "## Description\nMixed Hebrew and English text don't align properly. Menu items in Hebrew but UI in English\n\n## Impact\n- User: Confusing for Hebrew speakers\n- Business: Poor localization\n- Technical: No RTL configuration\n\n## Current Behavior\nInconsistent LTR/RTL causing visual issues\n\n## Expected Behavior\nConsistent RTL layout with proper text direction\n\n## Acceptance Criteria\n[ ] Resolve: Hebrew/RTL Text Alignment Issues\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Loading Indicator on Cart Operations",
+      "body": "## Description\nAdding/removing cart items provides no visual feedback except snackbar\n\n## Impact\n- User: Perceived lag, may double-tap causing duplicates\n- Business: UX confusion\n- Technical: No optimistic UI updates\n\n## Current Behavior\nOnly snackbar after operation completes\n\n## Expected Behavior\nBrief loading state or immediate visual feedback\n\n## Acceptance Criteria\n[ ] Resolve: No Loading Indicator on Cart Operations\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Cart Badge Count Missing",
+      "body": "## Description\nBottom navigation cart icon shows no badge with item count\n\n## Impact\n- User: Unaware of cart contents\n- Business: Users forget added items\n- Technical: No badge widget on cart tab\n\n## Current Behavior\nPlain cart icon\n\n## Expected Behavior\nBadge showing total item count\n\n## Acceptance Criteria\n[ ] Implement Cart Badge Count\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "feature-request",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Product Images - All Placeholders",
+      "body": "## Description\nAll menu items show gray placeholder boxes with generic food icon. No real food photography\n\n## Impact\n- User: Cannot visually identify items, unappealing, affects purchase decisions\n- Business: Unprofessional appearance, reduced conversions\n- Technical: No image URLs in data, no CachedNetworkImage implementation\n\n## Current Behavior\nGray containers with fastfood icon\n\n## Expected Behavior\nActual high-quality food images loaded with CachedNetworkImage\n\n## Acceptance Criteria\n[ ] Resolve: No Product Images - All Placeholders\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Inconsistent Empty State Icons",
+      "body": "## Description\nEmpty cart icon size (120) is too large compared to other UI elements\n\n## Impact\n- User: Minor visual inconsistency\n- Business: Polish issue\n- Technical: Hardcoded size\n\n## Current Behavior\nOverly large icon dominates screen\n\n## Expected Behavior\nConsistent icon sizing (80-100)\n\n## Acceptance Criteria\n[ ] Resolve: Inconsistent Empty State Icons\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Pull-to-Refresh on Menu Screen",
+      "body": "## Description\nUsers cannot manually refresh menu items. If load fails, only option is restart app\n\n## Impact\n- User: Cannot refresh stale data\n- Business: Users see outdated menu\n- Technical: No RefreshIndicator widget\n\n## Current Behavior\nNo refresh capability\n\n## Expected Behavior\nPull-to-refresh gesture on menu list\n\n## Acceptance Criteria\n[ ] Resolve: No Pull-to-Refresh on Menu Screen\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Insufficient Touch Target Sizes",
+      "body": "## Description\nCart increment/decrement buttons are 32x32px, below 48x48 minimum\n\n## Impact\n- User: Accessibility issue, hard to tap on small screens\n- Business: ADA compliance\n- Technical: Wrong minimumSize\n\n## Current Behavior\n32x32 buttons\n\n## Expected Behavior\nMinimum 48x48 per Material Design guidelines\n\n## Acceptance Criteria\n[ ] Resolve: Insufficient Touch Target Sizes\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Confirmation Dialog on Cart Clear",
+      "body": "## Description\nTapping trash icon immediately clears entire cart without confirmation\n\n## Impact\n- User: Accidental cart clears, lost work, frustration\n- Business: Abandoned carts\n- Technical: No confirmation dialog\n\n## Current Behavior\nImmediate clear with snackbar only\n\n## Expected Behavior\nConfirmation dialog \"Are you sure?\"\n\n## Acceptance Criteria\n[ ] Resolve: No Confirmation Dialog on Cart Clear\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Delivery Fee Hardcoded/Fixed",
+      "body": "## Description\nDelivery fee hardcoded to ₪10.00 with no logic for distance, zones, or free delivery thresholds\n\n## Impact\n- User: Unclear if accurate, no transparency\n- Business: Cannot support variable pricing, promotions, delivery zones\n- Technical: Hardcoded constant\n\n## Current Behavior\nAlways ₪10.00\n\n## Expected Behavior\nDynamic fee based on location, order value, promotions\n\n## Acceptance Criteria\n[ ] Resolve: Delivery Fee Hardcoded/Fixed\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Error State for Image Loading",
+      "body": "## Description\nWhen image URLs are added, failed loads will show broken image widgets\n\n## Impact\n- User: Poor UX when images fail\n- Business: Unprofessional appearance\n- Technical: No errorWidget configured\n\n## Current Behavior\nWill show error widget (red icon)\n\n## Expected Behavior\nGraceful fallback to placeholder\n\n## Acceptance Criteria\n[ ] Resolve: No Error State for Image Loading\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Profile Screen Shows Hardcoded Guest Data",
+      "body": "## Description\nProfile displays \"Guest User\" and \"guest@example.com\" with no authentication system\n\n## Impact\n- User: Confusing, misleading information\n- Business: Poor UX\n- Technical: Hardcoded strings, no auth check\n\n## Current Behavior\nFake user data displayed\n\n## Expected Behavior\n\"Not logged in\" state with login button\n\n## Acceptance Criteria\n[ ] Resolve: Profile Screen Shows Hardcoded Guest Data\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No State Restoration on App Resume",
+      "body": "## Description\nWhen system kills app (low memory), state is lost. RestorationMixin not used\n\n## Impact\n- User: Poor UX on low-memory devices\n- Business: Lost user progress\n- Technical: No RestorationMixin\n\n## Current Behavior\nApp restarts from scratch\n\n## Expected Behavior\nState restored when resumed\n\n## Acceptance Criteria\n[ ] Resolve: No State Restoration on App Resume\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Menu Items Reload on Every Tab Switch",
+      "body": "## Description\nMenuScreen creates new MenuProvider on each tab switch causing reload animation\n\n## Impact\n- User: Sluggish feeling\n- Business: Poor performance perception\n- Technical: Provider not at app root\n\n## Current Behavior\nLoading indicator every time\n\n## Expected Behavior\nMenu cached, instant display\n\n## Acceptance Criteria\n[ ] Resolve: Menu Items Reload on Every Tab Switch\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Memory Management for Large Carts",
+      "body": "## Description\nCartProvider stores unlimited items with no cleanup or memory limits\n\n## Impact\n- User: Potential app crash on low-end devices\n- Business: Edge case issue\n- Technical: No size limit\n\n## Current Behavior\nCan grow without bounds\n\n## Expected Behavior\nMaximum cart size limit\n\n## Acceptance Criteria\n[ ] Resolve: No Memory Management for Large Carts\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Category Selection Not Persisted",
+      "body": "## Description\nWhen returning to menu, selected category resets to \"All\"\n\n## Impact\n- User: Minor annoyance\n- Business: UX polish\n- Technical: No persistence\n\n## Current Behavior\nAlways resets\n\n## Expected Behavior\nRemember last category\n\n## Acceptance Criteria\n[ ] Resolve: Category Selection Not Persisted\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "ListView Not Using ItemExtent",
+      "body": "## Description\nCart ListView.builder doesn't specify itemExtent for optimization\n\n## Impact\n- User: Minor performance issue with 100+ items\n- Business: Edge case\n- Technical: Missing itemExtent parameter\n\n## Current Behavior\nDynamic height calculation\n\n## Expected Behavior\nFixed item height\n\n## Acceptance Criteria\n[ ] Resolve: ListView Not Using ItemExtent\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Image Caching Strategy",
+      "body": "## Description\nCachedNetworkImage in dependencies but not used. Images will re-download\n\n## Impact\n- User: High data usage, slow loading\n- Business: Poor performance\n- Technical: CachedNetworkImage not implemented\n\n## Current Behavior\nUsing Container placeholders\n\n## Expected Behavior\nImages cached to disk\n\n## Acceptance Criteria\n[ ] Resolve: No Image Caching Strategy\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "GridView Has No Cache Extent Optimization",
+      "body": "## Description\nMenu GridView.builder efficient but could be optimized for 1000+ items\n\n## Impact\n- User: Minimal currently\n- Business: Future scalability\n- Technical: No cacheExtent\n\n## Current Behavior\nNo cacheExtent setting\n\n## Expected Behavior\nAdd cacheExtent for large menus\n\n## Acceptance Criteria\n[ ] Resolve: GridView Has No Cache Extent Optimization\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Provider notifyListeners Called Too Frequently",
+      "body": "## Description\nCartProvider calls notifyListeners on every operation even if no UI-visible change\n\n## Impact\n- User: Potential jank during rapid tapping\n- Business: Performance concern\n- Technical: No batching\n\n## Current Behavior\nEvery change triggers full rebuild\n\n## Expected Behavior\nBatch updates or throttle notifications\n\n## Acceptance Criteria\n[ ] Resolve: Provider notifyListeners Called Too Frequently\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Service Layer - Direct Mock Data Coupling",
+      "body": "## Description\nMenuProvider directly calls MockData. No abstraction layer for switching to real API\n\n## Impact\n- User: BLOCKING - Cannot connect to real backend\n- Business: BLOCKING - Cannot go to production\n- Technical: Major refactoring needed\n\n## Current Behavior\nDirect coupling to mock\n\n## Expected Behavior\nService layer abstracting data source\n\n## Acceptance Criteria\n[ ] Resolve: No Service Layer - Direct Mock Data Coupling\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "bug",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "No API Error Handling Structure",
+      "body": "## Description\nNo defined structure for API errors (400, 401, 404, 500). Generic try-catch only\n\n## Impact\n- User: Unhelpful error messages\n- Business: Poor debugging\n- Technical: No ApiException classes\n\n## Current Behavior\nGeneric error string\n\n## Expected Behavior\nSpecific error types with user-friendly messages\n\n## Acceptance Criteria\n[ ] Resolve: No API Error Handling Structure\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No HTTP Client Configuration",
+      "body": "## Description\nhttp package added but never configured. No timeout, retry, or interceptors\n\n## Impact\n- User: No real API calls possible\n- Business: Cannot integrate backend\n- Technical: No ApiClient class\n\n## Current Behavior\nPackage unused\n\n## Expected Behavior\nConfigured HTTP client with timeouts, headers, retry\n\n## Acceptance Criteria\n[ ] Resolve: No HTTP Client Configuration\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Authentication Token Management",
+      "body": "## Description\nAppConstants defines authTokenKey but no code to manage tokens\n\n## Impact\n- User: Cannot stay logged in\n- Business: No user session management\n- Technical: No auth implementation\n\n## Current Behavior\nJust a constant string\n\n## Expected Behavior\nAuthService handling token lifecycle\n\n## Acceptance Criteria\n[ ] Resolve: No Authentication Token Management\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Missing API Endpoint Documentation",
+      "body": "## Description\nAPI_REQUIREMENTS.md exists but lacks request/response schemas\n\n## Impact\n- User: N/A\n- Business: Developers cannot integrate API\n- Technical: No API contract documentation\n\n## Current Behavior\nOnly endpoint paths listed\n\n## Expected Behavior\nComplete API spec with examples\n\n## Acceptance Criteria\n[ ] Implement API Endpoint Documentation\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "feature-request",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "User Authentication Not Implemented",
+      "body": "## Description\nNo login/registration screens or authentication flow. App shows \"Guest User\" but no way to create account or log in. Users need accounts to save addresses, payment methods, track orders\n\n## Impact\n- User: BLOCKING - Cannot save info, track orders, reorder\n- Business: BLOCKING - Cannot process payments, track customers\n- Technical: No auth screens, no AuthService\n\n## Current Behavior\nNo authentication system at all\n\n## Expected Behavior\nPhone/email login with OTP or password, profile persistence\n\n## Acceptance Criteria\n[ ] Implement User Authentication\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer\n[x] End User Review",
+      "labels": [
+        "P0-Critical",
+        "feature-request",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "Payment Integration Missing",
+      "body": "## Description\nNo payment gateway integration. Cannot process credit card payments\n\n## Impact\n- User: BLOCKING - Cannot pay for orders\n- Business: BLOCKING - No revenue possible\n- Technical: No payment SDK\n\n## Current Behavior\nNo payment code\n\n## Expected Behavior\nIntegrated payment gateway (Tranzilla, PayPal, Stripe)\n\n## Acceptance Criteria\n[ ] Implement Payment Integration\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "feature-request",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "Order Placement Not Implemented",
+      "body": "## Description\nNo API call to submit orders. Checkout button placeholder only\n\n## Impact\n- User: BLOCKING - Cannot complete orders\n- Business: BLOCKING - Core functionality missing\n- Technical: No order API call\n\n## Current Behavior\nPlaceholder snackbar\n\n## Expected Behavior\nComplete order submission with API integration\n\n## Acceptance Criteria\n[ ] Implement Order Placement\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "feature-request",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "Order History Screen Missing",
+      "body": "## Description\nProfile has \"Order History\" button but no destination screen. Users cannot see past orders, reorder, check spending, or leave reviews\n\n## Impact\n- User: Cannot track or repeat orders\n- Business: No reorder revenue, no reviews\n- Technical: No OrderHistoryScreen\n\n## Current Behavior\nButton does nothing\n\n## Expected Behavior\nScreen showing past orders with status, reorder button\n\n## Acceptance Criteria\n[ ] Implement Order History Screen\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] QA Engineer\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "feature-request",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Push Notifications Not Configured",
+      "body": "## Description\nNo FCM (Firebase Cloud Messaging) integration for order status updates\n\n## Impact\n- User: Must manually check status\n- Business: Reduced engagement\n- Technical: No FCM integration\n\n## Current Behavior\nNo notification capability\n\n## Expected Behavior\nPush notifications for order status\n\n## Acceptance Criteria\n[ ] Resolve: Push Notifications Not Configured\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Offline Mode Not Supported",
+      "body": "## Description\nApp shows blank screens when offline. No cached menu or offline indicator\n\n## Impact\n- User: Poor experience in low-connectivity areas\n- Business: Users abandon app\n- Technical: No offline-first architecture\n\n## Current Behavior\nLoading/error states only\n\n## Expected Behavior\nShow cached menu with offline banner\n\n## Acceptance Criteria\n[ ] Resolve: Offline Mode Not Supported\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Semantic Labels for Screen Readers",
+      "body": "## Description\nNo Semantics widgets or semanticLabel properties. Screen readers cannot announce elements\n\n## Impact\n- User: App unusable for visually impaired\n- Business: ADA compliance violation\n- Technical: No Semantics widgets\n\n## Current Behavior\nDefault labels only\n\n## Expected Behavior\nAll interactive elements have descriptive labels\n\n## Acceptance Criteria\n[ ] Resolve: No Semantic Labels for Screen Readers\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Insufficient Color Contrast",
+      "body": "## Description\nSome text-on-background combinations fail WCAG AA (4.5:1 ratio)\n\n## Impact\n- User: Difficult to read for vision impairments\n- Business: Accessibility violation\n- Technical: Wrong color values\n\n## Current Behavior\nWhite text on green gradient, grey text on white\n\n## Expected Behavior\nAll text meets WCAG AA\n\n## Acceptance Criteria\n[ ] Resolve: Insufficient Color Contrast\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Focus Indicators for Keyboard Navigation",
+      "body": "## Description\nKeyboard navigation has only default focus state\n\n## Impact\n- User: Difficult for keyboard-only users\n- Business: Accessibility concern\n- Technical: No custom ThemeData.focusColor\n\n## Current Behavior\nSubtle default focus\n\n## Expected Behavior\nClear visual focus indicators\n\n## Acceptance Criteria\n[ ] Resolve: No Focus Indicators for Keyboard Navigation\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Debug Signing in Release Build",
+      "body": "## Description\nRelease builds use debug.keystore, exposing private key. Anyone can sign malicious updates\n\n## Impact\n- User: CRITICAL SECURITY - Malicious updates possible\n- Business: BLOCKING - App Store will reject\n- Technical: Wrong signing config\n\n## Current Behavior\nDebug keystore for release\n\n## Expected Behavior\nProper release keystore with secure key management\n\n## Acceptance Criteria\n[ ] Resolve: Debug Signing in Release Build\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P0-Critical",
+        "bug",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "No API Key Protection",
+      "body": "## Description\nAppConstants has hardcoded baseUrl. API keys in plain text can be extracted\n\n## Impact\n- User: N/A\n- Business: API key theft, unauthorized usage, costs\n- Technical: Exposed secrets\n\n## Current Behavior\nHardcoded strings\n\n## Expected Behavior\nAPI keys secured (ProGuard, server proxy, env vars)\n\n## Acceptance Criteria\n[ ] Resolve: No API Key Protection\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Certificate Pinning",
+      "body": "## Description\nNo SSL certificate pinning. Vulnerable to man-in-the-middle attacks\n\n## Impact\n- User: Payment/data interception possible\n- Business: Security vulnerability\n- Technical: No network_security_config.xml\n\n## Current Behavior\nNo pinning\n\n## Expected Behavior\nPin certificates for API domain\n\n## Acceptance Criteria\n[ ] Resolve: No Certificate Pinning\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] QA Engineer",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Unsafe JSON Deserialization with Type Confusion",
+      "body": "## Description\nNo null safety or validation in fromJson. Accepts wrong types, negative prices, empty IDs, malicious data\n\n**CVSS Score:** 7.3 (High) - AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L\n\n## Impact\n- User: App crashes, invalid data\n- Business: Data corruption, business logic bypass, free items via negative prices\n- Technical: No validation in MenuItem.fromJson, CartItem.fromJson\n\n## Current Behavior\nDirect type casting with no validation\n\n## Expected Behavior\nValidate all fields, reject malformed JSON\n\n## Acceptance Criteria\n[ ] Resolve security issue: Unsafe JSON Deserialization\n[ ] Implement input validation in all fromJson methods\n[ ] Add null safety checks\n[ ] Validate data types and ranges (no negative prices, non-empty IDs)\n[ ] Add security tests for malicious JSON payloads\n[ ] Perform security testing\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P0-Critical",
+        "security-vulnerability",
+        "v1.0-Hotfix"
+      ]
+    },
+    {
+      "title": "No Favorites/Saved Items Feature",
+      "body": "## Description\nCannot save favorite items for quick access. Must search every time\n\n## Impact\n- User: Slower ordering for repeat customers\n- Business: Reduced engagement\n- Technical: No favorites data model\n\n## Current Behavior\nNo favorites capability\n\n## Expected Behavior\nHeart icon to save favorites, favorites section\n\n## Acceptance Criteria\n[ ] Resolve: No Favorites/Saved Items Feature\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Delivery Time Selection",
+      "body": "## Description\nCannot choose delivery time (ASAP or scheduled). No estimated delivery time shown\n\n## Impact\n- User: Cannot plan deliveries, unclear arrival time\n- Business: Cannot schedule orders\n- Technical: No time selection UI\n\n## Current Behavior\nNo time selection option\n\n## Expected Behavior\nASAP vs scheduled delivery with time picker\n\n## Acceptance Criteria\n[ ] Resolve: No Delivery Time Selection\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Restaurant Information Display",
+      "body": "## Description\nNo restaurant address, phone, hours, ratings, delivery estimate. Users don't know if open or how long delivery takes\n\n## Impact\n- User: Cannot assess if can order now, no contact info\n- Business: Lack of transparency\n- Technical: No restaurant info UI\n\n## Current Behavior\nNo restaurant info\n\n## Expected Behavior\nRestaurant page with address, hours, ratings, delivery time\n\n## Acceptance Criteria\n[ ] Resolve: No Restaurant Information Display\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "All Profile/Settings Buttons Non-Functional",
+      "body": "## Description\nAll profile menu items do nothing: Edit Profile, My Addresses, Payment Methods, Notifications, Language, About Us, Privacy, Terms, Contact, Logout\n\n## Impact\n- User: Frustrating, feels broken\n- Business: Poor UX\n- Technical: Missing screens/handlers\n\n## Current Behavior\nButtons have empty handlers\n\n## Expected Behavior\nNavigate to respective screens or implement functionality\n\n## Acceptance Criteria\n[ ] Fix All Profile/Settings Buttons\n[ ] Add proper event handler implementation\n[ ] Test functionality end-to-end\n[ ] Verify no regressions\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Item Customization Options",
+      "body": "## Description\nCannot customize items (size, toppings, cooking preference, special instructions). Item immediately added to cart on tap\n\n## Impact\n- User: Cannot personalize orders, allergen risk\n- Business: Cannot upsell add-ons\n- Technical: No customization UI\n\n## Current Behavior\nNo customization, direct add\n\n## Expected Behavior\nDetail screen with customization options\n\n## Acceptance Criteria\n[ ] Resolve: No Item Customization Options\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Payment Methods Setup",
+      "body": "## Description\nCannot save credit cards or payment methods. \"Payment Methods\" button does nothing\n\n## Impact\n- User: Must enter card every time\n- Business: Slow checkout\n- Technical: No payment UI\n\n## Current Behavior\nNo payment management\n\n## Expected Behavior\nSave cards securely, Google Pay, cash options\n\n## Acceptance Criteria\n[ ] Resolve: No Payment Methods Setup\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Address Management",
+      "body": "## Description\nCannot save addresses (home, work). \"My Addresses\" button does nothing\n\n## Impact\n- User: Must enter address each time\n- Business: Slow checkout\n- Technical: No address UI\n\n## Current Behavior\nNo address management\n\n## Expected Behavior\nSave multiple addresses with labels, map integration\n\n## Acceptance Criteria\n[ ] Resolve: No Address Management\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Notifications/Order Tracking",
+      "body": "## Description\nNo push notifications for order status. No tracking screen. Don't know order status or delivery ETA\n\n## Impact\n- User: Must check app constantly\n- Business: Poor experience\n- Technical: No FCM, no tracking UI\n\n## Current Behavior\nNo tracking capability\n\n## Expected Behavior\nPush notifications, live tracking, ETA\n\n## Acceptance Criteria\n[ ] Resolve: No Notifications/Order Tracking\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Ratings and Reviews System",
+      "body": "## Description\nCannot see or write reviews for items or restaurant. No ratings visible\n\n## Impact\n- User: Cannot assess quality\n- Business: No social proof\n- Technical: No reviews data model\n\n## Current Behavior\nNo ratings/reviews\n\n## Expected Behavior\nStar ratings, user reviews with text/photos\n\n## Acceptance Criteria\n[ ] Resolve: No Ratings and Reviews System\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P2-Medium",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Mixed Hebrew/English Interface",
+      "body": "## Description\nMenu items in Hebrew but all UI in English. No full Hebrew localization\n\n## Impact\n- User: Confusing for Hebrew-only speakers\n- Business: Poor localization\n- Technical: No localization strings\n\n## Current Behavior\nMixed languages\n\n## Expected Behavior\nFull Hebrew localization with language toggle\n\n## Acceptance Criteria\n[ ] Resolve: Mixed Hebrew/English Interface\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No RTL Layout Testing Evidence",
+      "body": "## Description\nNo Directionality widgets or TextDirection.rtl settings found. RTL not verified\n\n## Impact\n- User: Potential layout issues with Hebrew\n- Business: Poor reading experience\n- Technical: No RTL configuration\n\n## Current Behavior\nCannot verify RTL works\n\n## Expected Behavior\nExplicit RTL support with locale configuration\n\n## Acceptance Criteria\n[ ] Resolve: No RTL Layout Testing Evidence\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Hebrew Currency Display Format",
+      "body": "## Description\nPrices show \"₪32.00\" which is acceptable but some Israelis prefer \"32 ש״ח\"\n\n## Impact\n- User: Minor cultural preference\n- Business: Polish issue\n- Technical: Hardcoded format\n\n## Current Behavior\n₪32.00 format\n\n## Expected Behavior\nConsider Hebrew abbreviation or make configurable\n\n## Acceptance Criteria\n[ ] Resolve: Hebrew Currency Display Format\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P3-Low",
+        "bug",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "No Contact Information/Support",
+      "body": "## Description\n\"Contact Support\" button does nothing. No phone, email, WhatsApp, or chat. Cannot get help\n\n## Impact\n- User: Cannot get help\n- Business: Lack of trust\n- Technical: No contact UI\n\n## Current Behavior\nNo contact capability\n\n## Expected Behavior\nSupport page with phone, WhatsApp, email, FAQ\n\n## Acceptance Criteria\n[ ] Resolve: No Contact Information/Support\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Terms, Privacy, or About Pages",
+      "body": "## Description\nPrivacy Policy, Terms of Service, About Us buttons do nothing. No legal pages\n\n## Impact\n- User: Cannot review terms/privacy\n- Business: Legal compliance issue, lack of trust\n- Technical: No legal pages\n\n## Current Behavior\nButtons have no destination\n\n## Expected Behavior\nLegal documents accessible, required during registration\n\n## Acceptance Criteria\n[ ] Resolve: No Terms, Privacy, or About Pages\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No Secure Payment Indication",
+      "body": "## Description\nNo security badges or encryption indicators for payment (when implemented)\n\n## Impact\n- User: Cannot trust with payment info\n- Business: Low conversion\n- Technical: No security indicators\n\n## Current Behavior\nNo payment UI yet\n\n## Expected Behavior\nPCI DSS badges, \"Secure Payment\" indicators, 3D Secure\n\n## Acceptance Criteria\n[ ] Resolve: No Secure Payment Indication\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] End User Review",
+      "labels": [
+        "P1-High",
+        "bug",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "Missing Android Backup Configuration",
+      "body": "## Description\nNo android:allowBackup attribute specified. Default is true, allowing automatic backup of SharedPreferences including sensitive data\n\n## Impact\n- User: Sensitive data exposed via backup\n- Business: Security risk\n- Technical: Missing AndroidManifest config\n\n## Current Behavior\nBackup enabled by default\n\n## Expected Behavior\nandroid:allowBackup=\"false\" or selective backup\n\n## Acceptance Criteria\n[ ] Implement Android Backup Configuration\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P2-Medium",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Missing Network Security Configuration",
+      "body": "## Description\nNo network security config file. App doesn't enforce HTTPS or implement certificate pinning\n\n## Impact\n- User: MITM attacks possible\n- Business: Security vulnerability\n- Technical: No res/xml/network_security_config.xml\n\n## Current Behavior\nNo network security config\n\n## Expected Behavior\nnetwork_security_config.xml with HTTPS enforcement and cert pinning\n\n## Acceptance Criteria\n[ ] Implement Network Security Configuration\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P2-Medium",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Missing ProGuard/R8 Code Obfuscation",
+      "body": "## Description\nNo code obfuscation or minification enabled in release builds\n\n## Impact\n- User: N/A\n- Business: Easy reverse engineering, exposed business logic\n- Technical: No ProGuard config\n\n## Current Behavior\nNo obfuscation\n\n## Expected Behavior\nisMinifyEnabled = true with ProGuard rules\n\n## Acceptance Criteria\n[ ] Implement ProGuard/R8 Code Obfuscation\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P2-Medium",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "API Base URL Hardcoded in Source",
+      "body": "## Description\nAPI URL hardcoded in AppConstants. No environment-based configuration\n\n## Impact\n- User: N/A\n- Business: Cannot use different environments (dev/staging/prod)\n- Technical: Hardcoded constant\n\n## Current Behavior\nHardcoded URL\n\n## Expected Behavior\nEnvironment-based config with --dart-define\n\n## Acceptance Criteria\n[ ] Resolve: API Base URL Hardcoded in Source\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P2-Medium",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Auth Token Storage Uses Plain SharedPreferences",
+      "body": "## Description\nAuth token keys defined for SharedPreferences which is NOT encrypted. Tokens would be stored in plain text\n\n## Impact\n- User: Tokens vulnerable to root access, backup extraction\n- Business: Security risk, account compromise\n- Technical: Wrong storage mechanism\n\n## Current Behavior\nSharedPreferences planned\n\n## Expected Behavior\nflutter_secure_storage for tokens\n\n## Acceptance Criteria\n[ ] Resolve: Auth Token Storage Uses Plain SharedPreferences\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P1-High",
+        "security-vulnerability",
+        "v1.1"
+      ]
+    },
+    {
+      "title": "No HTTPS Enforcement Configuration",
+      "body": "## Description\nNo network config to enforce HTTPS. Using HTTPS URLs but not enforced at config level\n\n## Impact\n- User: Cleartext traffic possible on older Android\n- Business: Security risk\n- Technical:** No base-config in network security\n\n## Current Behavior\nHTTPS URLs but no enforcement\n\n## Expected Behavior\nNetwork security config enforcing HTTPS\n\n## Acceptance Criteria\n[ ] Resolve: No HTTPS Enforcement Configuration\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P2-Medium",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Missing Secure Storage for Sensitive Data",
+      "body": "## Description\nNo flutter_secure_storage dependency. Will use SharedPreferences for sensitive data\n\n## Impact\n- User: Sensitive data unencrypted\n- Business: Security vulnerability\n- Technical: Missing dependency\n\n## Current Behavior\nOnly SharedPreferences available\n\n## Expected Behavior\nflutter_secure_storage added and used\n\n## Acceptance Criteria\n[ ] Implement Secure Storage for Sensitive Data\n[ ] Add unit tests for new functionality\n[ ] Verify integration with existing features\n[ ] Update documentation if needed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P2-Medium",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Weak Minimum Password Length (6 chars)",
+      "body": "## Description\nminPasswordLength = 6, below modern best practice of 8-12 minimum\n\n## Impact\n- User: Weaker password security\n- Business: Account compromise risk\n- Technical: Wrong constant value\n\n## Current Behavior\n6 character minimum\n\n## Expected Behavior\n8-12 character minimum\n\n## Acceptance Criteria\n[ ] Resolve: Weak Minimum Password Length (6 chars)\n[ ] Add/update tests\n[ ] Verify fix works correctly\n[ ] No regression testing passed\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P3-Low",
+        "security-vulnerability",
+        "v2.0"
+      ]
+    },
+    {
+      "title": "Integer Overflow Vulnerability in Cart Quantity",
+      "body": "## Description\nNo bounds checking on quantity. Can increment indefinitely causing overflow, negative totals, memory exhaustion, price manipulation\n\n**CVSS Score:** 7.5 (High) - AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N\n\n## Impact\n- User: Can create invalid orders\n- Business: Financial loss, negative pricing, corrupted orders\n- Technical: No validation on _items[index].quantity++\n\n## Current Behavior\nNo limits on quantity increment\n\n## Expected Behavior\nMaximum quantity validation (e.g., 99), overflow checks\n\n## Acceptance Criteria\n[ ] Resolve security issue: Integer Overflow Vulnerability in Cart Quantity\n[ ] Implement recommended security fix\n[ ] Perform security testing\n[ ] Document security changes\n\n## Found By\n[x] Security Review",
+      "labels": [
+        "P0-Critical",
+        "security-vulnerability",
+        "v1.0-Hotfix"
+      ]
+    }
+  ]
+}
