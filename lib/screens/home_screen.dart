@@ -73,7 +73,9 @@ class HomeScreen extends StatelessWidget {
                     icon: Icons.restaurant_menu,
                     label: AppStrings.viewMenu,
                     color: AppTheme.primaryGreen,
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushNamed(context, '/menu');
+                    },
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -82,7 +84,11 @@ class HomeScreen extends StatelessWidget {
                     icon: Icons.shopping_bag_outlined,
                     label: AppStrings.orderHistory,
                     color: AppTheme.accent,
-                    onTap: () {},
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Order history coming soon!')),
+                      );
+                    },
                   ),
                 ),
               ],

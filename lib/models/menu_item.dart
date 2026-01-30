@@ -12,12 +12,16 @@ class MenuItem {
     required this.id,
     required this.name,
     required this.description,
-    required this.price,
+    required double price,
     required this.category,
     this.imageUrl,
     this.isAvailable = true,
     this.allergens = const [],
-  });
+  }) : price = price {
+    if (price < 0) {
+      throw ArgumentError('Price cannot be negative');
+    }
+  }
 
   MenuItem copyWith({
     String? id,
@@ -55,11 +59,35 @@ class MenuItem {
   }
 
   factory MenuItem.fromJson(Map<String, dynamic> json) {
+    // Validate required fields
+    if (json['id'] == null || json['id'] is! String) {
+      throw FormatException('Invalid or missing id');
+    }
+    if (json['name'] == null || json['name'] is! String) {
+      throw FormatException('Invalid or missing name');
+    }
+    if (json['description'] == null || json['description'] is! String) {
+      throw FormatException('Invalid or missing description');
+    }
+    if (json['category'] == null || json['category'] is! String) {
+      throw FormatException('Invalid or missing category');
+    }
+    
+    // Validate and parse price
+    final priceValue = json['price'];
+    if (priceValue == null || priceValue is! num) {
+      throw FormatException('Invalid or missing price');
+    }
+    final price = priceValue.toDouble();
+    if (price < 0) {
+      throw FormatException('Price cannot be negative');
+    }
+    
     return MenuItem(
       id: json['id'] as String,
       name: json['name'] as String,
       description: json['description'] as String,
-      price: (json['price'] as num).toDouble(),
+      price: price,
       category: json['category'] as String,
       imageUrl: json['imageUrl'] as String?,
       isAvailable: json['isAvailable'] as bool? ?? true,

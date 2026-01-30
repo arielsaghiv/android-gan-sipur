@@ -1,0 +1,160 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-01-30T10:00:00Z",
+  "restaurant": {
+    "id": "gan-sipur",
+    "name": "גן ספיר",
+    "phone": "+972-XX-XXXXXXX",
+    "address": "כתובת המסעדה",
+    "description": "מסעדה איכותית המגישה מנות טעימות ובריאות"
+  },
+  "categories": [
+    {
+      "id": "salads",
+      "name": "סלטים",
+      "displayOrder": 1
+    },
+    {
+      "id": "mains",
+      "name": "מנות עיקריות",
+      "displayOrder": 2
+    },
+    {
+      "id": "sides",
+      "name": "תוספות",
+      "displayOrder": 3
+    },
+    {
+      "id": "desserts",
+      "name": "קינוחים",
+      "displayOrder": 4
+    },
+    {
+      "id": "beverages",
+      "name": "משקאות",
+      "displayOrder": 5
+    }
+  ],
+  "items": [
+    {
+      "id": "salad-001",
+      "name": "סלט ירוק",
+      "description": "סלט עלים טריים עם עגבניות שרי, מלפפון ובצל סגול",
+      "price": 32.0,
+      "category": "salads",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "salad-002",
+      "name": "סלט יווני",
+      "description": "עגבניות, מלפפון, בצל, גבינת פטה, זיתים ושמן זית",
+      "price": 38.0,
+      "category": "salads",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": ["חלב"]
+    },
+    {
+      "id": "salad-003",
+      "name": "סלט קיסר",
+      "description": "חסה, עוף צלוי, קרוטונים, פרמזן ורטוב קיסר",
+      "price": 45.0,
+      "category": "salads",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "main-001",
+      "name": "שניצל ברוטב פטריות",
+      "description": "שניצל עוף פריך עם רוטב פטריות קרמי",
+      "price": 52.0,
+      "category": "mains",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "main-002",
+      "name": "סטייק בקר",
+      "description": "סטייק בקר רך במשקל 300 גרם עם תוספות",
+      "price": 89.0,
+      "category": "mains",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "main-003",
+      "name": "פילה דג בתנור",
+      "description": "פילה דג טרי עם ירקות צלויים",
+      "price": 68.0,
+      "category": "mains",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": ["דגים"]
+    },
+    {
+      "id": "side-001",
+      "name": "צ'יפס",
+      "description": "תפוחי אדמה מטוגנים",
+      "price": 18.0,
+      "category": "sides",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "side-002",
+      "name": "אורז לבן",
+      "description": "אורז מאודה בשמן זית",
+      "price": 15.0,
+      "category": "sides",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "dessert-001",
+      "name": "עוגת שוקולד",
+      "description": "עוגת שוקולד עשירה עם גנאש",
+      "price": 28.0,
+      "category": "desserts",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "dessert-002",
+      "name": "טירמיסו",
+      "description": "קינוח איטלקי קלאסי",
+      "price": 32.0,
+      "category": "desserts",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "beverage-001",
+      "name": "קוקה קולה",
+      "description": "פחית 330 מ\"ל",
+      "price": 8.0,
+      "category": "beverages",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "beverage-002",
+      "name": "מים מינרליים",
+      "description": "בקבוק 500 מ\"ל",
+      "price": 6.0,
+      "category": "beverages",
+      "imageUrl": null,
+      "isAvailable": true,
+      "allergens": []
+    }
+  ]
+}

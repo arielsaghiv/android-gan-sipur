@@ -132,5 +132,63 @@ void main() {
         expect(filteredCount, lessThanOrEqualTo(allCount));
       }
     });
+
+    // New tests for search functionality (Issue #3, #4)
+    test('should filter items by search query', () {
+      final firstItem = menuProvider.allMenuItems.first;
+      final searchTerm = firstItem.name.substring(0, 3);
+      
+      menuProvider.setSearchQuery(searchTerm);
+      
+      expect(menuProvider.searchQuery, searchTerm);
+      expect(menuProvider.menuItems, isNotEmpty);
+      
+      for (final item in menuProvider.menuItems) {
+        final matchesName = item.name.toLowerCase().contains(searchTerm.toLowerCase());
+        final matchesDescription = item.description.toLowerCase().contains(searchTerm.toLowerCase());
+        expect(matchesName || matchesDescription, true);
+      }
+    });
+
+    test('should clear search query', () {
+      menuProvider.setSearchQuery('test');
+      expect(menuProvider.searchQuery, 'test');
+      
+      menuProvider.clearSearch();
+      expect(menuProvider.searchQuery, '');
+    });
+
+    test('should combine category and search filters', () {
+      if (menuProvider.categories.length > 1) {
+        final category = menuProvider.categories[1];
+        menuProvider.selectCategory(category);
+        
+        final categoryItems = menuProvider.menuItems;
+        if (categoryItems.isNotEmpty) {
+          final searchTerm = categoryItems.first.name.substring(0, 2);
+          menuProvider.setSearchQuery(searchTerm);
+          
+          for (final item in menuProvider.menuItems) {
+            expect(item.category, category);
+            final matchesSearch = item.name.toLowerCase().contains(searchTerm.toLowerCase()) ||
+                                item.description.toLowerCase().contains(searchTerm.toLowerCase());
+            expect(matchesSearch, true);
+          }
+        }
+      }
+    });
+
+    test('should return empty list for non-matching search', () {
+      menuProvider.setSearchQuery('xyzabc123nonexistent');
+      expect(menuProvider.menuItems, isEmpty);
+    });
+
+    test('should be case-insensitive in search', () {
+      final firstItem = menuProvider.allMenuItems.first;
+      final searchTerm = firstItem.name.substring(0, 3).toUpperCase();
+      
+      menuProvider.setSearchQuery(searchTerm);
+      expect(menuProvider.menuItems, isNotEmpty);
+    });
   });
 }

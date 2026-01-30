@@ -155,5 +155,104 @@ void main() {
       expect(copy.price, original.price);
       expect(copy.category, original.category);
     });
+
+    // New tests for price validation (Issue #8, #6)
+    test('should throw ArgumentError for negative price', () {
+      expect(
+        () => MenuItem(
+          id: '1',
+          name: 'Test',
+          description: 'Test',
+          price: -10.0,
+          category: 'Test',
+        ),
+        throwsArgumentError,
+      );
+    });
+
+    test('should accept zero price', () {
+      final menuItem = MenuItem(
+        id: '1',
+        name: 'Free Item',
+        description: 'Test',
+        price: 0.0,
+        category: 'Test',
+      );
+      expect(menuItem.price, 0.0);
+    });
+
+    // New tests for JSON validation (Issue #43)
+    test('should throw FormatException for missing id', () {
+      final json = {
+        'name': 'Test',
+        'description': 'Test',
+        'price': 10.0,
+        'category': 'Test',
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
+
+    test('should throw FormatException for invalid id type', () {
+      final json = {
+        'id': 123,
+        'name': 'Test',
+        'description': 'Test',
+        'price': 10.0,
+        'category': 'Test',
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
+
+    test('should throw FormatException for missing name', () {
+      final json = {
+        'id': '1',
+        'description': 'Test',
+        'price': 10.0,
+        'category': 'Test',
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
+
+    test('should throw FormatException for missing price', () {
+      final json = {
+        'id': '1',
+        'name': 'Test',
+        'description': 'Test',
+        'category': 'Test',
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
+
+    test('should throw FormatException for invalid price type', () {
+      final json = {
+        'id': '1',
+        'name': 'Test',
+        'description': 'Test',
+        'price': 'invalid',
+        'category': 'Test',
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
+
+    test('should throw FormatException for negative price in JSON', () {
+      final json = {
+        'id': '1',
+        'name': 'Test',
+        'description': 'Test',
+        'price': -10.0,
+        'category': 'Test',
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
+
+    test('should throw FormatException for missing category', () {
+      final json = {
+        'id': '1',
+        'name': 'Test',
+        'description': 'Test',
+        'price': 10.0,
+      };
+      expect(() => MenuItem.fromJson(json), throwsFormatException);
+    });
   });
 }

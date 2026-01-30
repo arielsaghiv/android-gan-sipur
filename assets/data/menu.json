@@ -1,0 +1,348 @@
+{
+  "restaurant": {
+    "name": "גן ספור",
+    "description": "מסעדה עם מנות ביתיות טעימות",
+    "phone": "+972-50-1234567",
+    "address": "רחוב הגן 10, ישראל"
+  },
+  "lastUpdated": "2024-01-15T12:00:00Z",
+  "categories": [
+    {
+      "id": "appetizers",
+      "name": "ראשונות",
+      "displayOrder": 1
+    },
+    {
+      "id": "mains",
+      "name": "עיקריות",
+      "displayOrder": 2
+    },
+    {
+      "id": "sides",
+      "name": "תוספות",
+      "displayOrder": 3
+    },
+    {
+      "id": "drinks",
+      "name": "משקאות",
+      "displayOrder": 4
+    },
+    {
+      "id": "desserts",
+      "name": "קינוחים",
+      "displayOrder": 5
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "name": "חומוס מסבחה",
+      "description": "חומוס טרי עם טחינה גולמית, שמן זית ופפריקה",
+      "price": 32.0,
+      "category": "ראשונות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=חומוס+מסבחה",
+      "isAvailable": true,
+      "allergens": ["שומשום"]
+    },
+    {
+      "id": "2",
+      "name": "סלט ירקות טרי",
+      "description": "עגבניות, מלפפון, פלפל, בצל וחסה",
+      "price": 28.0,
+      "category": "ראשונות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=סלט+ירקות",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "3",
+      "name": "סלט יווני",
+      "description": "עגבניות, מלפפון, בצל, גבינת פטה, זיתים ושמן זית",
+      "price": 36.0,
+      "category": "ראשונות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=סלט+יווני",
+      "isAvailable": true,
+      "allergens": ["חלב"]
+    },
+    {
+      "id": "4",
+      "name": "מרק עוף עם לוקשן",
+      "description": "מרק עוף ביתי חם עם לוקשן ודיל",
+      "price": 30.0,
+      "category": "ראשונות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=מרק+עוף",
+      "isAvailable": true,
+      "allergens": ["גלוטן"]
+    },
+    {
+      "id": "5",
+      "name": "מנת חומוס עם בשר",
+      "description": "חומוס מסבחה עם בשר בקר טחון מתובל",
+      "price": 48.0,
+      "category": "ראשונות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=חומוס+בשר",
+      "isAvailable": true,
+      "allergens": ["שומשום"]
+    },
+    {
+      "id": "6",
+      "name": "סלט קיסר",
+      "description": "חסה רומית, עוף צלוי, פרמזן, קרוטונים ורטוב קיסר",
+      "price": 42.0,
+      "category": "ראשונות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=סלט+קיסר",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "7",
+      "name": "שניצל עוף",
+      "description": "שניצל עוף פריך עם תוספת לבחירה",
+      "price": 52.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=שניצל+עוף",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "ביצים"]
+    },
+    {
+      "id": "8",
+      "name": "שניצל ברוטב פטריות",
+      "description": "שניצל עוף עם רוטב פטריות קרמי וכוסמת",
+      "price": 58.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=שניצל+פטריות",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "9",
+      "name": "עוף בגריל",
+      "description": "חזה עוף בגריל עם תבלינים ותוספת לבחירה",
+      "price": 54.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=עוף+גריל",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "10",
+      "name": "המבורגר בקר",
+      "description": "המבורגר בקר 200 גרם בלחמניה עם תוספות",
+      "price": 56.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=המבורגר",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "שומשום"]
+    },
+    {
+      "id": "11",
+      "name": "סטייק אנטריקוט",
+      "description": "אנטריקוט בקר 300 גרם עם תוספות",
+      "price": 78.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=אנטריקוט",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "12",
+      "name": "קציצות בשר",
+      "description": "קציצות בקר ביתיות ברוטב עגבניות עם אורז",
+      "price": 50.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=קציצות",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "ביצים"]
+    },
+    {
+      "id": "13",
+      "name": "פסטה ברוטב עגבניות",
+      "description": "פסטה פני ברוטב עגבניות טרי עם בזיליקום",
+      "price": 42.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=פסטה+עגבניות",
+      "isAvailable": true,
+      "allergens": ["גלוטן"]
+    },
+    {
+      "id": "14",
+      "name": "פסטה אלפרדו",
+      "description": "פטוצ'יני ברוטב שמנת ופרמזן קרמי",
+      "price": 48.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=פסטה+אלפרדו",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב"]
+    },
+    {
+      "id": "15",
+      "name": "דג אמנון מטוגן",
+      "description": "פילה דג אמנון פריך עם לימון ותוספות",
+      "price": 56.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=דג+אמנון",
+      "isAvailable": true,
+      "allergens": ["דגים", "גלוטן"]
+    },
+    {
+      "id": "16",
+      "name": "סלמון בתנור",
+      "description": "פילה סלמון טרי בתנור עם ירקות",
+      "price": 72.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=סלמון",
+      "isAvailable": true,
+      "allergens": ["דגים"]
+    },
+    {
+      "id": "17",
+      "name": "מוסקה",
+      "description": "מוסקה ביתית עם בשר וחציל",
+      "price": 54.0,
+      "category": "עיקריות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=מוסקה",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "18",
+      "name": "צ'יפס ביתיים",
+      "description": "צ'יפס תפוחי אדמה טריים",
+      "price": 18.0,
+      "category": "תוספות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=צ'יפס",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "19",
+      "name": "אורז לבן",
+      "description": "אורז בסמטי מבושל",
+      "price": 15.0,
+      "category": "תוספות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=אורז",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "20",
+      "name": "כוסמת מלאה",
+      "description": "כוסמת מלאה מבושלת עם ירקות",
+      "price": 18.0,
+      "category": "תוספות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=כוסמת",
+      "isAvailable": true,
+      "allergens": ["גלוטן"]
+    },
+    {
+      "id": "21",
+      "name": "ירקות בגריל",
+      "description": "תערובת ירקות צבעוניים בגריל",
+      "price": 20.0,
+      "category": "תוספות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=ירקות+גריל",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "22",
+      "name": "פירה",
+      "description": "פירה תפוחי אדמה קרמי עם חמאה",
+      "price": 18.0,
+      "category": "תוספות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=פירה",
+      "isAvailable": true,
+      "allergens": ["חלב"]
+    },
+    {
+      "id": "23",
+      "name": "קולה",
+      "description": "קוקה קולה 330 מ\"ל",
+      "price": 10.0,
+      "category": "משקאות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=קולה",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "24",
+      "name": "ספרייט",
+      "description": "ספרייט 330 מ\"ל",
+      "price": 10.0,
+      "category": "משקאות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=ספרייט",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "25",
+      "name": "מיץ תפוזים טבעי",
+      "description": "מיץ תפוזים סחוט טרי",
+      "price": 18.0,
+      "category": "משקאות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=מיץ+תפוזים",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "26",
+      "name": "לימונענע",
+      "description": "לימון טרי עם נענע וסוכר קנים",
+      "price": 16.0,
+      "category": "משקאות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=לימונענע",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "27",
+      "name": "קפה",
+      "description": "קפה טורקי / אספרסו / קפוצ'ינו",
+      "price": 12.0,
+      "category": "משקאות",
+      "imageUrl": "https://via.placeholder.com/400x300?text=קפה",
+      "isAvailable": true,
+      "allergens": []
+    },
+    {
+      "id": "28",
+      "name": "מלבי",
+      "description": "מלבי ביתי עם סירופ ורדים",
+      "price": 25.0,
+      "category": "קינוחים",
+      "imageUrl": "https://via.placeholder.com/400x300?text=מלבי",
+      "isAvailable": true,
+      "allergens": ["חלב"]
+    },
+    {
+      "id": "29",
+      "name": "עוגת שוקולד",
+      "description": "עוגת שוקולד עשירה עם גנאש",
+      "price": 28.0,
+      "category": "קינוחים",
+      "imageUrl": "https://via.placeholder.com/400x300?text=עוגת+שוקולד",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב", "ביצים"]
+    },
+    {
+      "id": "30",
+      "name": "בקלווה",
+      "description": "בקלווה ביתי עם אגוזים ודבש",
+      "price": 24.0,
+      "category": "קינוחים",
+      "imageUrl": "https://via.placeholder.com/400x300?text=בקלווה",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "אגוזים"]
+    },
+    {
+      "id": "31",
+      "name": "קנאפה",
+      "description": "קנאפה חמה עם גבינה מתוקה",
+      "price": 30.0,
+      "category": "קינוחים",
+      "imageUrl": "https://via.placeholder.com/400x300?text=קנאפה",
+      "isAvailable": true,
+      "allergens": ["גלוטן", "חלב"]
+    }
+  ]
+}

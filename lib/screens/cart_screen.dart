@@ -92,7 +92,15 @@ class CartScreen extends StatelessWidget {
                 name: cartItem.menuItem.name,
                 price: '₪${cartItem.menuItem.price.toStringAsFixed(2)}',
                 quantity: cartItem.quantity,
-                onIncrement: () => cart.incrementQuantity(cartItem.menuItem.id),
+                onIncrement: () {
+                  try {
+                    cart.incrementQuantity(cartItem.menuItem.id);
+                  } catch (e) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Maximum 99 items per product')),
+                    );
+                  }
+                },
                 onDecrement: () => cart.decrementQuantity(cartItem.menuItem.id),
                 onRemove: () => cart.removeItem(cartItem.menuItem.id),
               );

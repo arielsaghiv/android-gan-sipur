@@ -30,6 +30,9 @@ class GanSipurApp extends StatelessWidget {
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.light,
         home: const MainNavigationScreen(),
+        routes: {
+          '/menu': (context) => const MenuScreen(),
+        },
       ),
     );
   }
@@ -51,6 +54,15 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     CartScreen(),
     ProfileScreen(),
   ];
+  
+  @override
+  void initState() {
+    super.initState();
+    // Load cart on startup
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<CartProvider>(context, listen: false).loadCart();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,17 +1,32 @@
 import 'menu_item.dart';
 
 class CartItem {
+  static const int maxQuantity = 99;
+  
   final MenuItem menuItem;
-  int quantity;
+  int _quantity;
   final String? specialInstructions;
 
   CartItem({
     required this.menuItem,
-    this.quantity = 1,
+    int quantity = 1,
     this.specialInstructions,
-  });
+  }) : _quantity = quantity {
+    if (quantity < 1 || quantity > maxQuantity) {
+      throw ArgumentError('Quantity must be between 1 and $maxQuantity');
+    }
+  }
+  
+  int get quantity => _quantity;
+  
+  set quantity(int value) {
+    if (value < 1 || value > maxQuantity) {
+      throw ArgumentError('Quantity must be between 1 and $maxQuantity');
+    }
+    _quantity = value;
+  }
 
-  double get totalPrice => menuItem.price * quantity;
+  double get totalPrice => menuItem.price * _quantity;
 
   CartItem copyWith({
     MenuItem? menuItem,
@@ -20,7 +35,7 @@ class CartItem {
   }) {
     return CartItem(
       menuItem: menuItem ?? this.menuItem,
-      quantity: quantity ?? this.quantity,
+      quantity: quantity ?? _quantity,
       specialInstructions: specialInstructions ?? this.specialInstructions,
     );
   }
@@ -28,7 +43,7 @@ class CartItem {
   Map<String, dynamic> toJson() {
     return {
       'menuItem': menuItem.toJson(),
-      'quantity': quantity,
+      'quantity': _quantity,
       'specialInstructions': specialInstructions,
     };
   }

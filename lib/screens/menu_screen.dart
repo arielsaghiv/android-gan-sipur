@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../constants/app_theme.dart';
 import '../constants/app_strings.dart';
 import '../providers/menu_provider.dart';
@@ -7,6 +8,68 @@ import '../providers/cart_provider.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
+
+  void _showSearchDialog(BuildContext context, MenuProvider menuProvider) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Search Menu'),
+        content: TextField(
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Enter search term...',
+            prefixIcon: Icon(Icons.search),
+          ),
+          onSubmitted: (value) {
+            menuProvider.setSearchQuery(value);
+            Navigator.pop(context);
+          },
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              menuProvider.clearSearch();
+              Navigator.pop(context);
+            },
+            child: const Text('Clear'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showFilterDialog(BuildContext context, MenuProvider menuProvider) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Filter by Category'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: menuProvider.categories.length,
+            itemBuilder: (context, index) {
+              final category = menuProvider.categories[index];
+              return ListTile(
+                title: Text(category),
+                trailing: menuProvider.selectedCategory == category
+                    ? const Icon(Icons.check, color: AppTheme.primaryGreen)
+                    : null,
+                onTap: () {
+                  menuProvider.selectCategory(category);
+                  Navigator.pop(context);
+                },
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +104,11 @@ class MenuScreen extends StatelessWidget {
             actions: [
               IconButton(
                 icon: const Icon(Icons.search),
-                onPressed: () {},
+                onPressed: () => _showSearchDialog(context, menuProvider),
               ),
               IconButton(
                 icon: const Icon(Icons.filter_list),
-                onPressed: () {},
+                onPressed: () => _showFilterDialog(context, menuProvider),
               ),
             ],
           ),
@@ -90,15 +153,25 @@ class MenuScreen extends StatelessWidget {
                             name: menuItem.name,
                             description: menuItem.description,
                             price: '₪${menuItem.price.toStringAsFixed(2)}',
+                            imageUrl: menuItem.imageUrl,
                             onTap: () {
                               final cart = Provider.of<CartProvider>(context, listen: false);
-                              cart.addItem(menuItem);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text('${menuItem.name} added to cart'),
-                                  duration: const Duration(seconds: 1),
-                                ),
-                              );
+                              try {
+                                cart.addItem(menuItem);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('${menuItem.name} added to cart'),
+                                    duration: const Duration(seconds: 1),
+                                  ),
+                                );
+                              } catch (e) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Cannot add more than 99 items'),
+                                    duration: Duration(seconds: 2),
+                                  ),
+                                );
+                              }
                             },
                           );
                         },
@@ -146,12 +219,14 @@ class _MenuItemCard extends StatelessWidget {
   final String name;
   final String description;
   final String price;
+  final String? imageUrl;
   final VoidCallback onTap;
 
   const _MenuItemCard({
     required this.name,
     required this.description,
     required this.price,
+    this.imageUrl,
     required this.onTap,
   });
 
@@ -164,12 +239,37 @@ class _MenuItemCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image placeholder
-            Container(
+            // Image with CachedNetworkImage
+            SizedBox(
               height: 120,
               width: double.infinity,
-              color: Colors.grey[300],
-              child: const Icon(Icons.fastfood, size: 48, color: Colors.grey),
+              child: imageUrl != null && imageUrl!.isNotEmpty
+                  ? CachedNetworkImage(
+                      imageUrl: imageUrl!,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        color: Colors.grey[300],
+                        child: const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        color: Colors.grey[300],
+                        child: const Icon(
+                          Icons.fastfood,
+                          size: 48,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    )
+                  : Container(
+                      color: Colors.grey[300],
+                      child: const Icon(
+                        Icons.fastfood,
+                        size: 48,
+                        color: Colors.grey,
+                      ),
+                    ),
             ),
             Padding(
               padding: const EdgeInsets.all(12),

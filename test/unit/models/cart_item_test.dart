@@ -174,5 +174,46 @@ void main() {
 
       expect(cartItem.totalPrice, 0.0);
     });
+
+    // New tests for quantity validation (Issue #61, #2, #7)
+    test('should throw ArgumentError for quantity below 1', () {
+      expect(
+        () => CartItem(menuItem: testMenuItem, quantity: 0),
+        throwsArgumentError,
+      );
+    });
+
+    test('should throw ArgumentError for quantity above 99', () {
+      expect(
+        () => CartItem(menuItem: testMenuItem, quantity: 100),
+        throwsArgumentError,
+      );
+    });
+
+    test('should accept quantity at lower boundary (1)', () {
+      final cartItem = CartItem(menuItem: testMenuItem, quantity: 1);
+      expect(cartItem.quantity, 1);
+    });
+
+    test('should accept quantity at upper boundary (99)', () {
+      final cartItem = CartItem(menuItem: testMenuItem, quantity: 99);
+      expect(cartItem.quantity, 99);
+    });
+
+    test('should throw ArgumentError when setting quantity below 1', () {
+      final cartItem = CartItem(menuItem: testMenuItem);
+      expect(() => cartItem.quantity = 0, throwsArgumentError);
+    });
+
+    test('should throw ArgumentError when setting quantity above 99', () {
+      final cartItem = CartItem(menuItem: testMenuItem);
+      expect(() => cartItem.quantity = 100, throwsArgumentError);
+    });
+
+    test('should allow valid quantity updates', () {
+      final cartItem = CartItem(menuItem: testMenuItem, quantity: 1);
+      cartItem.quantity = 50;
+      expect(cartItem.quantity, 50);
+    });
   });
 }
